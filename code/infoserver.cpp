@@ -689,9 +689,9 @@ bool InfoCompetitor::synchronize(bool useTotalResults, bool useCourse, oRunner &
     changeTotalSt = true;
   }
    
-  int pointsInput = r.getRogainingPoints(false, false);
-  int penaltyInput = r.getRogainingReduction(false);
-  if (pointsInput != 0 || penaltyInput != 0) {
+  int pointsInput = r.getRogainingPoints(true, false);
+  int penaltyInput = r.getRogainingReduction(true);
+  if (pointsInput != 0 || penaltyInput != 0 || points != -1) {
       if (pointsInput != points || penaltyInput != penalty) {
           points = pointsInput;
           penalty = penaltyInput;
