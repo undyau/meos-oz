@@ -1,4 +1,7 @@
-  21 Sep 2026 5.0.1851.0
+  01 Nov 2026 5.0.1851.1
+ - Use smaller QR code.
+
+  21 Oct 2026 5.0.1851.0
  - Merge changes from MeOS 5.0 Update 3 (upstream 4.0 Update 3 -> 5.0 Update 3).
  - Includes fix for import of XML entrylist with an embedded semi-colon
    (see 4.0.1578.4).

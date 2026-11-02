@@ -374,14 +374,17 @@
     <Image Include="announcer24.png" />
     <Image Include="bitmap1.bmp" />
     <Image Include="bmp00001.bmp" />
+    <Image Include="check32.png" />
     <Image Include="class24.png" />
     <Image Include="clubs24.png" />
     <Image Include="competition24.png" />
     <Image Include="course24.png" />
     <Image Include="ctrl24.png" />
     <Image Include="edit.png" />
+    <Image Include="error32.png" />
     <Image Include="info24.png" />
     <Image Include="lists24.png" />
+    <Image Include="lock.png" />
     <Image Include="meos.ICO" />
     <Image Include="meos.png" />
     <Image Include="readout24.png" />
@@ -389,6 +392,7 @@
     <Image Include="services24.png" />
     <Image Include="team24.png" />
     <Image Include="title.png" />
+    <Image Include="unlock.png" />
     <Image Include="warn24.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
