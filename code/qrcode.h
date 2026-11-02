@@ -51,8 +51,8 @@ public:
   int draw(gdioutput &gdi, int x, int y, int moduleSize) const;
 
   /** Draw the code at the current position, in the standard print size,
-      and move the position below it. */
-  void add(gdioutput &gdi) const;
+      optionally with a caption above it, and move the position below it. */
+  void add(gdioutput &gdi, const std::wstring &caption = L"") const;
 
   /** Format value for custom text lines (stored with the line instead of a font):
       print the text as a QR code. Not a valid gdiFonts value. */

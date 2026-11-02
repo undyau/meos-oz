@@ -5644,8 +5644,7 @@ void oRunner::printSplits(gdioutput& gdi, const oListInfo* li) const {
   if (!followURL.empty()) {
     try {
       QRCode qr(gdioutput::toUTF8(followURL));
-      gdi.addString("", fontSmall, "Live results:");
-      qr.add(gdi);
+      qr.add(gdi, L"Live results:");
     }
     catch (const meosException &) {
       // URL too long for the QR code, skip it

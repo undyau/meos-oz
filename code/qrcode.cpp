@@ -417,12 +417,21 @@ int QRCode::draw(gdioutput &gdi, int x, int y, int moduleSize) const {
   return total;
 }
 
-void QRCode::add(gdioutput &gdi) const {
+void QRCode::add(gdioutput &gdi, const std::wstring &caption) const {
   int x = gdi.getCX();
   int y = gdi.getCY();
-  int w = draw(gdi, x, y, std::max(1, gdi.scaleLength(3)));
+
+  // Page breaks when printing only consider text, so let a text item (the caption,
+  // or an empty one) cover the code. The code is then moved to the next page as a
+  // whole, with its caption, instead of being cut at the bottom of the page.
+  TextInfo &ti = caption.empty() ? gdi.addStringUT(y, x, fontSmall, L"")
+                                 : gdi.addString("", y, x, fontSmall, caption);
+  int codeY = caption.empty() ? y : y + (ti.textRect.bottom - ti.textRect.top);
+  int w = draw(gdi, x, codeY, std::max(1, gdi.scaleLength(2)));
+  ti.textRect.bottom = ti.textRect.top + (codeY + w - y);
+
   gdi.setCX(x);
-  gdi.setCY(y + w + gdi.scaleLength(4));
+  gdi.setCY(codeY + w + gdi.scaleLength(4));
 }
 
 void QRCode::addTextLine(gdioutput &gdi, int format, const std::wstring &text) {
