@@ -1335,8 +1335,21 @@ void oTeam::apply(ChangeType changeType, pRunner source) {
             else
               lastStartTime = 0;
 
-            tr->tUseStartPunch = false;
-            tr->setStartTime(lastStartTime, false, changeType);
+            // A start punch overrides the calculated pursuit start time
+            bool prs = false;
+            if (tr->Card && !pc->ignoreStartPunch()) {
+              pCourse crs = tr->getCourse(false);
+              int startType = crs ? crs->getStartPunchType() : oPunch::PunchStart;
+              oPunch* pnc = tr->Card->getPunchByType(startType);
+              if (pnc && pnc->getAdjustedTime() > 0) {
+                prs = true;
+                lastStartTime = pnc->getAdjustedTime();
+              }
+            }
+            if (!prs) {
+              tr->tUseStartPunch = false;
+              tr->setStartTime(lastStartTime, false, changeType);
+            }
           }
                         break;
           }

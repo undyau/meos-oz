@@ -3958,8 +3958,14 @@ void oRunner::apply(ChangeType changeType, pRunner src) {
         if (restart && rope && (lastStart > rope || lastStart == 0))
           lastStart = restart; //Runner in restart
 
-        setStartTime(lastStart, false, changeType);
-        tUseStartPunch = false;
+        // A start punch overrides the calculated pursuit start time
+        pCourse crs = getCourse(false);
+        int startType = crs ? crs->getStartPunchType() : oPunch::PunchStart;
+        bool hasStartPunch = Card && Card->getPunchByType(startType) != nullptr;
+        if (!hasStartPunch || pc->ignoreStartPunch()) {
+          setStartTime(lastStart, false, changeType);
+          tUseStartPunch = false;
+        }
       }
     }
   }
