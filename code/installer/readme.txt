@@ -1,3 +1,6 @@
+  12 Dec 2026 5.0.1851.2
+ - A start punch on a pursuit leg overrides the calculated pursuit start time.
+
   01 Nov 2026 5.0.1851.1
  - Use smaller QR code.
 
